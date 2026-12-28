@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary Meta Headers -->
+  <title>Battleground Esports — Built For The Drop | Gaming Tournaments</title>
+  <meta name="title" content="Battleground Esports — Built For The Drop | Gaming Tournaments" />
+  <meta name="description"
+    content="Download the Battleground Esports app, create your player profile, and browse organized gaming tournaments with affordable entry costs and clear event rules." />
+  <meta name="keywords"
+    content="Battleground Esports, gaming tournaments, esports app India, player profiles, fair play, bge.tournaments" />
+  <meta name="author" content="Battleground Esports" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0a0c10" />
+  <link rel="canonical" href="https://bgearena.com/" />
+
+  <!-- Open Graph / WhatsApp / Facebook / Instagram -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Battleground Esports" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://bgearena.com/" />
+  <meta property="og:title" content="Battleground Esports — Download. Profile. Play." />
+  <meta property="og:description"
+    content="Get the Battleground Esports app, create your player profile, and browse organized gaming tournaments." />
+  <meta property="og:image" content="https://bgearena.com/assets/og-banner.jpg" />
+  <meta property="og:image:secure_url" content="https://bgearena.com/assets/og-banner.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Battleground Esports gaming tournament app" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@bge_tournaments" />
+  <meta name="twitter:url" content="https://bgearena.com/" />
+  <meta name="twitter:title" content="Battleground Esports — Download. Profile. Play." />
+  <meta name="twitter:description"
+    content="Get the Battleground Esports app, create your player profile, and browse organized gaming tournaments." />
+  <meta name="twitter:image" content="https://bgearena.com/assets/og-banner.jpg" />
+  <meta name="twitter:image:alt" content="Battleground Esports gaming tournament app" />
+
+  <!-- Brand Assets -->
+  <link rel="icon" type="image/png" href="./assets/bge-app-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/bge-app-icon.png" />
+
+  <!-- Structured Data (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Battleground Esports",
+    "operatingSystem": "ANDROID",
+    "applicationCategory": "GameApplication",
+    "description": "Gaming tournament platform by Battleground Esports. Create your player profile, browse tournaments, and join fair-play events.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <!-- Google Fonts: Oswald (Display Condensed) & Inter (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0a0c10',
+            arena: '#0f1319',
+            card: '#151921',
+            line: '#232934',
+            amberGlow: '#ffa51e',
+            ember: '#ff6a00',
+          },
+          fontFamily: {
+            display: ['Oswald', 'Impact', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html,
+    body {
+      background-color: #0a0c10;
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+
+    /* Tactical Square Grid Background */
+    .tactical-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    /* Subtle Smoke Vignette along bottom of Hero */
+    .hero-smoke {
+      background:
+        radial-gradient(ellipse 65% 55% at 72% 96%, rgba(110, 118, 130, 0.16), transparent 72%),
+        radial-gradient(ellipse 55% 40% at 30% 100%, rgba(75, 82, 95, 0.12), transparent 70%),
+        linear-gradient(to bottom, transparent 45%, rgba(10, 12, 16, 0.65) 85%, #0f1319 100%);
+    }
+
+    /* Gradient Text Headlines */
+    .headline-white {
+      background: linear-gradient(180deg, #ffffff 10%, #d4d4d8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .headline-orange {
+      background: linear-gradient(180deg, #ffb326 0%, #ff7b00 65%, #ff5e00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 28px rgba(255, 115, 0, 0.25));
+    }
+
+    /* Glowing Button Borders */
+    .btn-cta-orange {
+      background: linear-gradient(135deg, #ffa71f 0%, #ff6b00 100%);
+      box-shadow: 0 0 26px -4px rgba(255, 115, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-cta-orange:hover {
+      box-shadow: 0 0 34px -2px rgba(255, 128, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      filter: brightness(1.06);
+    }
+
+    .card-android-border {
+      background: linear-gradient(135deg, rgba(255, 157, 0, 0.85) 0%, rgba(255, 102, 0, 0.5) 55%, rgba(255, 157, 0, 0.25) 100%);
+      box-shadow: 0 0 24px -8px rgba(255, 130, 0, 0.5);
+    }
+
+    .card-android-border:hover {
+      box-shadow: 0 0 32px -4px rgba(255, 140, 0, 0.72);
+    }
+
+    .card-desktop-border {
+      background: linear-gradient(135deg, rgba(255, 140, 0, 0.6) 0%, rgba(124, 58, 237, 0.45) 50%, rgba(168, 85, 247, 0.75) 100%);
+      box-shadow: 0 0 24px -8px rgba(139, 92, 246, 0.42), 0 0 18px -10px rgba(255, 130, 0, 0.35);
+    }
+
+    .card-desktop-border:hover {
+      box-shadow: 0 0 32px -4px rgba(168, 85, 247, 0.6), 0 0 24px -8px rgba(255, 130, 0, 0.45);
+    }
+
+    /* Step Card Active State */
+    .step-card {
+      background: linear-gradient(160deg, rgba(26, 30, 39, 0.78) 0%, rgba(18, 22, 29, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.25s ease;
+    }
+
+    .step-card:hover,
+    .step-card.is-active {
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 128, 0, 0.14), transparent 60%),
+        linear-gradient(160deg, rgba(34, 28, 22, 0.94) 0%, rgba(20, 22, 28, 0.96) 100%);
+      border-color: rgba(255, 152, 0, 0.85);
+      box-shadow: 0 0 26px -6px rgba(255, 128, 0, 0.48), inset 0 0 18px rgba(255, 115, 0, 0.08);
+    }
+
+    .step-card .step-icon-box {
+      border: 1px solid rgba(255, 145, 0, 0.28);
+      background: rgba(255, 145, 0, 0.08);
+      color: #ff9d1c;
+    }
+
+    .step-card.is-active .step-icon-box,
+    .step-card:hover .step-icon-box {
+      border-color: rgba(255, 157, 0, 0.65);
+      background: rgba(255, 132, 0, 0.16);
+      box-shadow: 0 0 14px -2px rgba(255, 136, 0, 0.45);
+    }
+
+    .step-card.is-active .step-num,
+    .step-card:hover .step-num {
+      color: rgba(255, 165, 30, 0.92);
+    }
+
+    /* Tilted 3D Phone Mockup */
+    .phone-tilt {
+      transform: perspective(1200px) rotateZ(9deg) rotateY(-10deg) rotateX(4deg);
+      box-shadow:
+        -18px 28px 55px rgba(0, 0, 0, 0.78),
+        0 0 42px -12px rgba(255, 130, 0, 0.35),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.16);
+      animation: floatPhone 6s ease-in-out infinite;
+    }
+
+    @media (max-width: 639px) {
+      .phone-tilt {
+        transform: perspective(1000px) rotateZ(4deg) rotateY(-6deg) rotateX(2deg);
+        animation: none;
+      }
+    }
+
+    @keyframes floatPhone {
+
+      0%,
+      100% {
+        translate: 0 0;
+      }
+
+      50% {
+        translate: 0 -8px;
+      }
+    }
+
+    /* Floating Glass Player Card */
+    .glass-player-card {
+      background: linear-gradient(135deg, rgba(32, 30, 28, 0.86) 0%, rgba(19, 22, 28, 0.9) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 158, 44, 0.38);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 24px -10px rgba(255, 130, 0, 0.35);
+    }
+
+    /* Subtle Ember Glow Sparks */
+    .ember {
+      position: absolute;
+      border-radius: 9999px;
+      background: #ff9d1c;
+      box-shadow: 0 0 10px 2px rgba(255, 128, 0, 0.75);
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-amberGlow selection:text-black">
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="sticky top-0 z-50 border-b border-white/[0.06] bg-obsidian/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-[1360px] items-center justify-between px-4 py-3.5 sm:px-6 lg:px-10">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <img src="./assets/bge-login-logo.png" alt="Battleground Esports"
+          class="h-10 w-10 rounded-lg object-contain shadow-[0_0_18px_-7px_rgba(255,145,0,0.8)]" />
+        <div class="hidden leading-none sm:block">
+          <div class="font-display text-[19px] font-bold tracking-wide text-white">
+            <span class="text-white">Battleground</span> <span class="text-amberGlow">Esports</span>
+          </div>
+          <div class="mt-0.5 text-[9.5px] font-semibold tracking-[0.2em] text-zinc-400 uppercase">
+            Built For The Drop
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-8 text-[13.5px] font-medium text-zinc-300">
+        <a href="#how-to-join" class="hover:text-white transition-colors" data-i18n="nav_join">How to Join</a>
+        <a href="#player-rules" class="hover:text-white transition-colors" data-i18n="nav_rules">Player Rules</a>
+        <a href="#tournaments" class="hover:text-white transition-colors" data-i18n="nav_tournaments">Tournaments</a>
+        <a href="#how-to-join" class="hover:text-white transition-colors" data-i18n="nav_fairplay">Fair Play</a>
+        <a href="#footer" class="hover:text-white transition-colors" data-i18n="nav_about">About</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button type="button" onclick="triggerDownload('android')"
+          class="btn-cta-orange inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-[11px] font-bold text-[#140c02] transition-all sm:px-5 sm:py-2.5 sm:text-[13.5px]">
+          <span class="sm:hidden" data-i18n="btn_download_nav_mobile">Download</span>
+          <span class="hidden sm:inline" data-i18n="btn_download_nav">Download App</span>
+          <i data-lucide="arrow-down-to-line" class="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true"></i>
+        </button>
+
+        <!-- Language Switcher (Desktop) -->
+        <button type="button" id="langToggle" onclick="toggleLanguage()" title="Switch Language"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.03] px-3 py-2.5 text-xs font-semibold text-zinc-200 hover:border-amberGlow/50 hover:text-white transition-colors">
+          <i data-lucide="languages" class="h-4 w-4 text-zinc-300" aria-hidden="true"></i>
+          <span id="langLabel">EN</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-zinc-200 lg:hidden">
+          <i id="menuIconOpen" data-lucide="menu" class="h-5 w-5" aria-hidden="true"></i>
+          <i id="menuIconClose" data-lucide="x" class="hidden h-5 w-5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileMenu" class="hidden border-t border-white/[0.06] bg-[#0c0f15]/95 backdrop-blur-xl lg:hidden">
+      <div class="space-y-1 px-4 py-4 text-sm font-medium text-zinc-300">
+        <a href="#how-to-join" onclick="closeMobileMenu()"
+          class="block rounded-lg px-3 py-2.5 hover:bg-white/5 hover:text-white" data-i18n="nav_join">How to Join</a>
+        <a href="#player-rules" onclick="closeMobileMenu()"
+          class="block rounded-lg px-3 py-2.5 hover:bg-white/5 hover:text-white" data-i18n="nav_rules">Player Rules</a>
+        <a href="#tournaments" onclick="closeMobileMenu()"
+          class="block rounded-lg px-3 py-2.5 hover:bg-white/5 hover:text-white"
+          data-i18n="nav_tournaments">Tournaments</a>
+        <a href="#how-to-join" onclick="closeMobileMenu()"
+          class="block rounded-lg px-3 py-2.5 hover:bg-white/5 hover:text-white" data-i18n="nav_fairplay">Fair Play</a>
+        <a href="#footer" onclick="closeMobileMenu()"
+          class="block rounded-lg px-3 py-2.5 hover:bg-white/5 hover:text-white" data-i18n="nav_about">About</a>
+        <button type="button" onclick="toggleLanguage(); closeMobileMenu();"
+          class="mt-2 flex w-full items-center justify-between rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2.5 text-xs font-semibold text-amberGlow">
+          <span>Language / भाषा</span>
+          <span id="langLabelMobile">EN → HI</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================== HERO SECTION ===================== -->
+    <section class="relative overflow-hidden tactical-grid border-b border-white/[0.05]">
+      <!-- Ambient Orange / Amber Lighting -->
+      <div
+        class="pointer-events-none absolute -left-24 top-8 h-[420px] w-[420px] rounded-full bg-amber-600/20 blur-[130px]">
+      </div>
+      <div
+        class="pointer-events-none absolute right-[12%] top-[18%] h-[420px] w-[420px] rounded-full bg-orange-500/22 blur-[125px]">
+      </div>
+      <div
+        class="pointer-events-none absolute right-[-60px] top-0 h-[340px] w-[340px] rounded-full bg-amber-700/15 blur-[120px]">
+      </div>
+
+      <!-- Bottom Smoke Mist Overlay -->
+      <div class="hero-smoke pointer-events-none absolute inset-0"></div>
+
+      <!-- Hero Content Container -->
+      <div
+        class="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-12 px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-20 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pt-16 lg:pb-20">
+
+        <!-- Left Column: Copy + Dual Glowing Download Cards -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <!-- Pill Badge -->
+          <div
+            class="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/[0.08] px-4 py-1.5 text-[11px] font-bold tracking-[0.16em] text-amberGlow uppercase shadow-[0_0_20px_-6px_rgba(255,145,0,0.45)]">
+            <span class="h-1.5 w-1.5 rounded-full bg-amberGlow shadow-[0_0_8px_#ffa51e] animate-pulse"></span>
+            <span data-i18n="hero_pill">Your Next Match Starts Here</span>
+          </div>
+
+          <!-- Bold Stacked Condensed Display Headline -->
+          <h1
+            class="font-display font-bold uppercase leading-[0.94] tracking-[-0.01em] text-[3.4rem] sm:text-[4.6rem] lg:text-[5.25rem] xl:text-[5.9rem]">
+            <span class="block headline-white" data-i18n="hero_h1_top">Download.</span>
+            <span class="block headline-orange" data-i18n="hero_h1_bot">Profile. Play.</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="mx-auto max-w-[440px] text-[15px] leading-relaxed text-zinc-400 sm:text-[16.5px] lg:mx-0"
+            data-i18n="hero_sub">
+            Get the app, create your player profile, then browse and join tournaments instantly.
+          </p>
+
+          <!-- Download Action Cards -->
+          <div id="download" class="mx-auto grid max-w-[490px] grid-cols-1 gap-3.5 pt-2 sm:grid-cols-2 lg:mx-0">
+            <!-- Android App (Amber Glowing Border) -->
+            <button type="button" onclick="triggerDownload('android')"
+              class="card-android-border group rounded-xl p-[1.2px] text-left transition-all hover:-translate-y-0.5 active:translate-y-0">
+              <div
+                class="flex h-full items-center justify-between gap-3 rounded-[11px] bg-[#14151a]/95 px-4 py-3.5 backdrop-blur-md">
+                <div class="flex items-center gap-3">
+                  <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-amberGlow">
+                    <i data-lucide="smartphone" class="h-6 w-6" aria-hidden="true"></i>
+                  </div>
+                  <div class="leading-tight">
+                    <div class="text-[14px] font-semibold text-white group-hover:text-amberGlow transition-colors">
+                      Android App</div>
+                    <div class="mt-0.5 text-[11px] text-zinc-400">Download link coming soon</div>
+                  </div>
+                </div>
+                <i data-lucide="download" class="h-4 w-4 shrink-0 text-zinc-400 group-hover:text-amberGlow transition-colors" aria-hidden="true"></i>
+              </div>
+            </button>
+
+            <!-- Desktop Client (Amber-to-Purple Glowing Border) -->
+            <button type="button" onclick="triggerDownload('desktop')"
+              class="card-desktop-border group rounded-xl p-[1.2px] text-left transition-all hover:-translate-y-0.5 active:translate-y-0">
+              <div
+                class="flex h-full items-center justify-between gap-3 rounded-[11px] bg-[#14151c]/95 px-4 py-3.5 backdrop-blur-md">
+                <div class="flex items-center gap-3">
+                  <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-amber-400">
+                    <i data-lucide="monitor-down" class="h-6 w-6" aria-hidden="true"></i>
+                  </div>
+                  <div class="leading-tight">
+                    <div class="text-[14px] font-semibold text-white group-hover:text-purple-300 transition-colors">
+                      Desktop Client</div>
+                    <div class="mt-0.5 text-[11px] text-zinc-400">Coming soon</div>
+                  </div>
+                </div>
+                <i data-lucide="download" class="h-4 w-4 shrink-0 text-zinc-400 group-hover:text-purple-300 transition-colors" aria-hidden="true"></i>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Tilted 3D Phone Mockup + Glowing Hexagons + Floating Player Card -->
+        <div class="relative flex justify-center lg:col-span-6 lg:justify-center lg:pl-6 py-4 sm:py-6">
+          <div class="relative flex w-full max-w-[460px] items-center justify-center">
+
+            <!-- Decorative Glowing Hexagons Behind Phone -->
+            <svg
+              class="pointer-events-none absolute -right-4 top-6 h-[290px] w-[260px] opacity-55 sm:-right-8 sm:h-[330px] sm:w-[300px]"
+              viewBox="0 0 300 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="hexGlow" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffa51e" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#ff6200" stop-opacity="0.1" />
+                </linearGradient>
+              </defs>
+              <polygon points="155,20 198,45 198,95 155,120 112,95 112,45" stroke="url(#hexGlow)" stroke-width="1.4"
+                fill="rgba(255,130,0,0.03)" />
+              <polygon points="215,65 258,90 258,140 215,165 172,140 172,90" stroke="url(#hexGlow)" stroke-width="1.1"
+                fill="rgba(255,130,0,0.04)" />
+              <polygon points="155,112 198,137 198,187 155,212 112,187 112,137" stroke="url(#hexGlow)" stroke-width="1"
+                fill="none" />
+              <polygon points="242,155 275,174 275,212 242,231 209,212 209,174" stroke="url(#hexGlow)"
+                stroke-width="0.9" fill="rgba(255,145,0,0.05)" />
+            </svg>
+
+            <!-- Glowing Sparks / Embers -->
+            <span class="ember left-6 top-16 h-1.5 w-1.5 opacity-80"></span>
+            <span class="ember left-12 bottom-28 h-1 w-1 opacity-60"></span>
+            <span class="ember right-12 top-12 h-1 w-1 opacity-75"></span>
+            <span class="ember left-2 top-36 h-1 w-1 opacity-55"></span>
+            <span class="ember right-4 bottom-20 h-1.5 w-1.5 opacity-70"></span>
+
+            <!-- Sleek Tilted Smartphone Frame -->
+            <div
+              class="phone-tilt relative w-[235px] sm:w-[258px] lg:w-[266px] rounded-[2.6rem] bg-gradient-to-br from-zinc-500/80 via-zinc-900 to-zinc-700/70 p-[5px]">
+              <!-- Inner Screen Bezel -->
+              <div class="relative overflow-hidden rounded-[2.25rem] bg-[#0d1016] border-[3px] border-black">
+
+                <!-- Glossy Diagonal Reflection Overlay -->
+                <div
+                  class="pointer-events-none absolute inset-0 z-20 bg-gradient-to-tr from-transparent via-white/[0.045] to-white/[0.09]">
+                </div>
+
+                <!-- Dynamic Island + Status Bar -->
+                <div
+                  class="relative z-10 flex items-center justify-between px-4 pt-2.5 pb-1 text-[9.5px] font-semibold text-zinc-200">
+                  <span>9:41</span>
+                  <div class="h-3.5 w-16 rounded-full bg-black border border-white/10"></div>
+                  <div class="flex items-center gap-1">
+                    <span class="h-1.5 w-2.5 rounded-[2px] border border-zinc-300/80 bg-zinc-200/80"></span>
+                  </div>
+                </div>
+
+                <!-- Built-in app preview uses the existing Battleground Esports visual style. -->
+                <div class="relative">
+                  <!-- Built-in Battleground Esports app UI preview. -->
+                  <div class="px-3 pt-1.5 pb-2 space-y-2.5 text-left">
+                    <!-- App Top Bar -->
+                    <div class="flex items-center justify-between">
+                      <img src="./assets/bge-login-logo.png" alt="Battleground Esports"
+                        class="h-7 w-7 rounded-md object-contain" />
+                      <div
+                        class="relative flex h-6 w-6 items-center justify-center rounded-full bg-white/[0.06] text-zinc-300">
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+                        </svg>
+                        <span class="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-ember"></span>
+                      </div>
+                    </div>
+
+                    <!-- Bracket Card (Tournaments) -->
+                    <div>
+                      <div class="mb-1.5 flex items-center justify-between">
+                        <span class="text-[9.5px] font-semibold text-zinc-200">Tournaments</span>
+                        <span class="text-[8px] font-semibold text-amberGlow">See All</span>
+                      </div>
+                      <div class="rounded-xl border border-white/[0.08] bg-[#141821] p-2">
+                        <svg class="w-full h-[64px]" viewBox="0 0 210 64" fill="none"
+                          xmlns="http://www.w3.org/2000/svg">
+                          <!-- Match Slots Left -->
+                          <rect x="2" y="4" width="54" height="14" rx="3" fill="#1D222D" stroke="rgba(255,255,255,0.12)"
+                            stroke-width="0.8" />
+                          <text x="10" y="13.5" fill="#E4E4E7" font-family="Inter, sans-serif" font-size="6.5"
+                            font-weight="600">OPEN LOBBY</text>
+
+                          <rect x="2" y="23" width="54" height="14" rx="3" fill="#1D222D"
+                            stroke="rgba(255,255,255,0.08)" stroke-width="0.8" />
+                          <text x="10" y="32.5" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="6.5">SQUAD
+                            MODE</text>
+
+                          <rect x="2" y="46" width="54" height="14" rx="3" fill="#1D222D"
+                            stroke="rgba(255,255,255,0.08)" stroke-width="0.8" />
+                          <text x="10" y="55.5" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="6.5">TEAM
+                            EVENT</text>
+
+                          <!-- Connectors -->
+                          <path d="M56 11 H70 V20.5 H82 M56 30 H70 V20.5" stroke="#FF9200" stroke-width="1"
+                            stroke-opacity="0.7" />
+                          <path d="M56 53 H72 V42 H82" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+
+                          <!-- Mid Bracket Slot (Active Winner) -->
+                          <rect x="82" y="13" width="58" height="16" rx="3.5" fill="rgba(255,136,0,0.16)"
+                            stroke="#FF9D1C" stroke-width="1" />
+                          <text x="111" y="23.5" text-anchor="middle" fill="#FFA51E" font-family="Oswald, sans-serif"
+                            font-size="7.5" font-weight="700" letter-spacing="0.4">TEAM MATCH</text>
+
+                          <rect x="82" y="34" width="58" height="16" rx="3.5" fill="#1D222D"
+                            stroke="rgba(255,255,255,0.1)" stroke-width="0.8" />
+                          <text x="111" y="44.5" text-anchor="middle" fill="#A1A1AA" font-family="Inter, sans-serif"
+                            font-size="6.5">OPEN QUEUE</text>
+
+                          <!-- Final Connector -->
+                          <path d="M140 21 H153 V31.5 H162 M140 42 H153 V31.5" stroke="#FF9200" stroke-width="1"
+                            stroke-opacity="0.6" />
+                          <rect x="162" y="22" width="44" height="19" rx="4" fill="#1A1510"
+                            stroke="rgba(255,165,30,0.55)" stroke-width="1" />
+                          <text x="184" y="30" text-anchor="middle" fill="#FFA51E" font-family="Oswald, sans-serif"
+                            font-size="6" font-weight="700">JOIN</text>
+                          <text x="184" y="37" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif"
+                            font-size="5" font-weight="700">IN APP</text>
+                        </svg>
+                      </div>
+                    </div>
+
+                    <!-- Squad Matches Horizontal Cards -->
+                    <div>
+                      <div class="mb-1.5 flex items-center justify-between">
+                        <span class="text-[9.5px] font-semibold text-zinc-200">Available Tournaments</span>
+                        <span class="text-[8px] font-semibold text-amberGlow">See All</span>
+                      </div>
+                      <div class="flex gap-2 overflow-hidden">
+                        <!-- Main Active Match Card -->
+                        <div
+                          class="relative h-[108px] w-[158px] shrink-0 overflow-hidden rounded-xl border border-amber-500/35 bg-[#191d26]">
+                          <!-- Abstract game-lobby illustration. -->
+                          <svg class="absolute inset-0 h-full w-full" viewBox="0 0 160 110"
+                            preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#2c3a47" />
+                                <stop offset="48%" stop-color="#7c5632" />
+                                <stop offset="100%" stop-color="#111317" />
+                              </linearGradient>
+                            </defs>
+                            <rect width="160" height="110" fill="url(#skyGrad)" />
+                            <circle cx="96" cy="40" r="18" fill="#ffb347" opacity="0.28" />
+                            <!-- Distant Ridge / Ruins -->
+                            <path d="M0 64 L22 52 L44 58 L68 46 L94 56 L122 44 L160 59 L160 110 L0 110 Z"
+                              fill="#1b1e24" />
+                            <!-- Tactical Soldier Silhouette -->
+                            <g fill="#0c0e12" opacity="0.92">
+                              <circle cx="80" cy="44" r="6" />
+                              <path d="M70 54 C70 50 90 50 90 54 L94 74 L86 76 L85 95 L74 95 L72 75 L66 74 Z" />
+                              <rect x="61" y="54" width="38" height="3" rx="1" transform="rotate(-14 61 54)" />
+                            </g>
+                            <rect width="160" height="110" fill="url(#vignetteCard)" opacity="0.4" />
+                          </svg>
+                          <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/15"></div>
+                          <!-- Card Info -->
+                          <div class="relative flex h-full flex-col justify-between p-2">
+                            <div class="flex items-center justify-between">
+                              <span
+                                class="rounded bg-amberGlow/90 px-1.5 py-0.5 text-[6.5px] font-extrabold uppercase tracking-wider text-black">SQUAD</span>
+                              <span
+                                class="rounded bg-black/60 px-1.5 py-0.5 text-[6.5px] font-semibold text-emerald-400">OPEN</span>
+                            </div>
+                            <div>
+                              <div
+                                class="font-display text-[11.5px] font-bold uppercase tracking-wide text-white leading-tight">
+                                Open Tournament</div>
+                              <div class="mt-0.5 flex items-center gap-2 text-[7px] text-zinc-300">
+                                <span>Rules in app</span>
+                                <span>• Entry shown upfront</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Peeking Second Card -->
+                        <div
+                          class="relative h-[108px] w-[72px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#18202c]">
+                          <div class="absolute inset-0 bg-gradient-to-br from-sky-900/40 via-slate-900 to-black"></div>
+                          <div class="relative flex h-full flex-col justify-between p-2">
+                            <span
+                              class="w-fit rounded bg-sky-500/80 px-1 py-0.5 text-[6px] font-bold text-black uppercase">TEAM</span>
+                            <div class="font-display text-[10px] font-bold uppercase text-white/90">Team Match</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Mini Player Profile Row -->
+                    <div>
+                      <div class="mb-1 flex items-center justify-between">
+                        <span class="text-[9.5px] font-semibold text-zinc-200">Player Profiles</span>
+                        <span class="text-[8px] font-semibold text-amberGlow">See All</span>
+                      </div>
+                      <div
+                        class="flex items-center gap-2 rounded-lg border border-white/[0.06] bg-[#141821] px-2 py-1.5">
+                        <div class="h-6 w-6 rounded-full bg-gradient-to-br from-amberGlow to-ember p-[1px]">
+                          <div
+                            class="flex h-full w-full items-center justify-center rounded-full bg-zinc-900 text-[7px] font-bold text-amberGlow">
+                            BG</div>
+                        </div>
+                        <div class="min-w-0 flex-1 leading-tight">
+                          <div class="truncate text-[8.5px] font-semibold text-white">Squad Registered</div>
+                          <div class="text-[7px] text-zinc-400">Ready for next drop</div>
+                        </div>
+                        <span
+                                class="rounded bg-amberGlow/15 px-1.5 py-0.5 text-[7px] font-bold text-amberGlow">OPEN</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- App Bottom Navigation Bar -->
+                <div
+                  class="flex items-center justify-around border-t border-white/[0.08] bg-[#0b0e13] px-2 py-2 text-[7px] font-medium text-zinc-500">
+                  <div class="flex flex-col items-center gap-0.5 text-amberGlow">
+                    <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z" />
+                    </svg>
+                    <span>Home</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-0.5">
+                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z" />
+                    </svg>
+                    <span>Matches</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-0.5">
+                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path d="M4 6h16M4 12h16M4 18h10" />
+                    </svg>
+                    <span>Ranks</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-0.5">
+                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM4 21a8 8 0 0116 0" />
+                    </svg>
+                    <span>Profile</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Glassmorphism Player Rating Card (Overlapping Right Side) -->
+            <div
+              class="glass-player-card absolute -right-1 bottom-10 z-30 w-[198px] rounded-xl p-2.5 sm:right-[-10px] sm:bottom-14 sm:w-[235px] sm:p-3 lg:right-[-28px]">
+              <!-- Row 1 -->
+              <div class="flex items-center gap-2.5 pb-2 border-b border-white/[0.08]">
+                <div
+                  class="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-amber-400/60 bg-gradient-to-br from-amber-500/30 to-zinc-900">
+                  <div
+                    class="flex h-full w-full items-center justify-center font-display text-[11px] font-bold text-amberGlow">
+                    P1</div>
+                </div>
+                <div class="min-w-0 flex-1 leading-tight">
+                  <div class="truncate text-[11px] font-bold text-white sm:text-[12px]">Player One</div>
+                  <div class="mt-0.5 flex items-center gap-0.5 text-[9px] text-amberGlow">
+                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                  </div>
+                </div>
+                <span
+                  class="rounded border border-white/10 bg-white/[0.08] px-1.5 py-0.5 text-[7.5px] font-bold tracking-wide text-zinc-200 uppercase">Top
+                  20</span>
+              </div>
+
+              <!-- Row 2 -->
+              <div class="flex items-center gap-2.5 pt-2">
+                <div
+                  class="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-amber-500/40 bg-gradient-to-br from-orange-500/25 to-zinc-900">
+                  <div
+                    class="flex h-full w-full items-center justify-center font-display text-[11px] font-bold text-orange-300">
+                    IGL</div>
+                </div>
+                <div class="min-w-0 flex-1 leading-tight">
+                  <div class="truncate text-[11px] font-bold text-white sm:text-[12px]">Team Member</div>
+                  <div class="mt-0.5 flex items-center gap-0.5 text-[9px] text-amberGlow">
+                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                  </div>
+                </div>
+                <span
+                  class="rounded border border-amber-500/30 bg-amber-500/15 px-1.5 py-0.5 text-[7.5px] font-bold tracking-wide text-amberGlow uppercase">SQUAD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HOW TO JOIN + 4 STEP CARDS (SIDE-BY-SIDE ON DESKTOP) ===================== -->
+    <section id="how-to-join" class="relative bg-arena border-b border-white/[0.05]">
+      <div
+        class="mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-8 px-4 py-12 sm:px-6 sm:py-14 lg:grid-cols-12 lg:gap-6 lg:px-10 lg:py-14">
+
+        <!-- Left Intro Block -->
+        <div class="lg:col-span-4 space-y-3 text-center lg:text-left lg:pr-4">
+          <div class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-amberGlow uppercase">
+            <span class="h-1.5 w-1.5 rounded-full bg-amberGlow shadow-[0_0_8px_#ffa51e]"></span>
+            <span data-i18n="steps_eyebrow">Play Fair</span>
+          </div>
+          <h2
+            class="font-display text-[2rem] font-bold uppercase leading-[1.03] tracking-tight text-white sm:text-[2.2rem]"
+            data-i18n="steps_heading">
+            Good Matches Start With Respect.
+          </h2>
+          <p class="mx-auto max-w-sm text-[13.5px] leading-relaxed text-zinc-400 lg:mx-0" data-i18n="steps_sub">
+            Joining is simple. Find a tournament in the Battleground Esports app and follow these steps.
+          </p>
+        </div>
+
+        <!-- Right 4 Step Cards Row -->
+        <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4">
+          <!-- Step 01 (Default Highlighted Active Card) -->
+          <div data-step="1" onclick="activateStep(1)"
+            class="step-card is-active cursor-pointer rounded-xl p-5 flex flex-col justify-between min-h-[178px]">
+            <div class="flex items-start justify-between mb-5">
+              <div class="step-icon-box flex h-10 w-10 items-center justify-center rounded-lg">
+                <i data-lucide="download" class="h-5 w-5" aria-hidden="true"></i>
+              </div>
+              <span class="step-num font-display text-[17px] font-bold text-zinc-600 transition-colors">01</span>
+            </div>
+            <div>
+              <h3 class="font-display text-[17px] font-bold uppercase tracking-wide text-white" data-i18n="s1_t">
+                Download the App</h3>
+              <p class="mt-1.5 text-[11.5px] leading-relaxed text-zinc-400" data-i18n="s1_d">
+                Get Battleground Esports on your device using the download links above.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 02 -->
+          <div data-step="2" onclick="activateStep(2)"
+            class="step-card cursor-pointer rounded-xl p-5 flex flex-col justify-between min-h-[178px]">
+            <div class="flex items-start justify-between mb-5">
+              <div class="step-icon-box flex h-10 w-10 items-center justify-center rounded-lg">
+                <i data-lucide="user-round-plus" class="h-5 w-5" aria-hidden="true"></i>
+              </div>
+              <span class="step-num font-display text-[17px] font-bold text-zinc-600 transition-colors">02</span>
+            </div>
+            <div>
+              <h3 class="font-display text-[17px] font-bold uppercase tracking-wide text-white" data-i18n="s2_t">Create
+                Your Profile</h3>
+              <p class="mt-1.5 text-[11.5px] leading-relaxed text-zinc-400" data-i18n="s2_d">
+                Sign up and complete your player profile before joining an event.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 03 -->
+          <div data-step="3" onclick="activateStep(3)"
+            class="step-card cursor-pointer rounded-xl p-5 flex flex-col justify-between min-h-[178px]">
+            <div class="flex items-start justify-between mb-5">
+              <div class="step-icon-box flex h-10 w-10 items-center justify-center rounded-lg">
+                <i data-lucide="trophy" class="h-5 w-5" aria-hidden="true"></i>
+              </div>
+              <span class="step-num font-display text-[17px] font-bold text-zinc-600 transition-colors">03</span>
+            </div>
+            <div>
+              <h3 class="font-display text-[17px] font-bold uppercase tracking-wide text-white" data-i18n="s3_t">Choose
+                a Tournament</h3>
+              <p class="mt-1.5 text-[11.5px] leading-relaxed text-zinc-400" data-i18n="s3_d">
+                Browse available tournaments and pick one that suits your game and team.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 04 -->
+          <div data-step="4" onclick="activateStep(4)"
+            class="step-card cursor-pointer rounded-xl p-5 flex flex-col justify-between min-h-[178px]">
+            <div class="flex items-start justify-between mb-5">
+              <div class="step-icon-box flex h-10 w-10 items-center justify-center rounded-lg">
+                <i data-lucide="badge-check" class="h-5 w-5" aria-hidden="true"></i>
+              </div>
+              <span class="step-num font-display text-[17px] font-bold text-zinc-600 transition-colors">04</span>
+            </div>
+            <div>
+              <h3 class="font-display text-[17px] font-bold uppercase tracking-wide text-white" data-i18n="s4_t">Check
+                Rules &amp; Join</h3>
+              <p class="mt-1.5 text-[11.5px] leading-relaxed text-zinc-400" data-i18n="s4_d">
+                Review the event rules and entry costs in the app, then confirm to join.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PLAYER RULES & FORMAT STRIP (Smooth Scroll Target) ===================== -->
+    <section id="player-rules" class="relative bg-obsidian border-b border-white/[0.05]">
+      <div
+        class="mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-10 lg:py-20">
+        <!-- Left Emblem Card -->
+        <div class="lg:col-span-5" id="tournaments">
+          <div
+            class="relative flex aspect-[16/10] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#191d25] via-[#101319] to-[#0b0d11] p-8 shadow-2xl">
+            <div
+              class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,122,0,0.14),transparent_65%)]">
+            </div>
+            <div class="absolute right-5 top-5 text-[10px] font-bold tracking-[0.2em] text-amberGlow uppercase">Player
+              Rules</div>
+            <div class="absolute bottom-5 left-5 text-[10px] font-semibold tracking-[0.18em] text-zinc-500 uppercase">
+              Fair Play First</div>
+            <img src="./assets/bge-logo.png" alt="Battleground Esports"
+              class="relative h-[210px] w-[210px] object-contain sm:h-[250px] sm:w-[250px]" />
+            <div
+              class="relative mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-zinc-300">
+              <span
+                class="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-amberGlow">Erangel</span>
+              <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1">₹60 / Squad</span>
+              <span class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1">25 Slots • ₹1,500 Pool</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Numbered Rules -->
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <div
+              class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-amberGlow uppercase mb-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-amberGlow"></span>
+              <span>Event Guidelines</span>
+            </div>
+            <h2 class="font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
+              Keep Competition <span class="text-amberGlow">Fair &amp; Clean.</span>
+            </h2>
+          </div>
+
+          <ul class="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+            <li class="flex items-center gap-4 py-3.5">
+              <span class="font-display text-lg font-bold text-ember">01</span>
+              <span class="text-sm font-medium text-zinc-200">Use your own Battleground Esports player profile.</span>
+            </li>
+            <li class="flex items-center gap-4 py-3.5">
+              <span class="font-display text-lg font-bold text-ember">02</span>
+              <span class="text-sm font-medium text-zinc-200">No cheats or unauthorized game modifications.</span>
+            </li>
+            <li class="flex items-center gap-4 py-3.5">
+              <span class="font-display text-lg font-bold text-ember">03</span>
+              <span class="text-sm font-medium text-zinc-200">Follow the event format, lobby time, and organizer
+                instructions.</span>
+            </li>
+            <li class="flex items-center gap-4 py-3.5">
+              <span class="font-display text-lg font-bold text-ember">04</span>
+              <span class="text-sm font-medium text-zinc-200">Treat other players and organizers respectfully.</span>
+            </li>
+          </ul>
+
+          <p class="text-xs leading-relaxed text-zinc-500">
+            Event specific eligibility, rules, and entry costs can vary. Check the tournament details in the app before
+            joining.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer id="footer" class="bg-[#090b0f] border-t border-white/[0.06]">
+    <div
+      class="mx-auto flex max-w-[1360px] flex-col items-center justify-between gap-4 px-4 py-6 text-xs text-zinc-500 sm:flex-row sm:px-6 lg:px-10">
+      <!-- Brand Left -->
+      <div class="flex items-center gap-2.5">
+        <img src="./assets/bge-login-logo.png" alt="" class="h-8 w-8 rounded-md object-contain" />
+        <div class="leading-none">
+          <div class="font-display text-[15px] font-bold text-white">Battleground <span class="text-amberGlow">Esports</span></div>
+          <div class="text-[8.5px] tracking-[0.18em] text-zinc-500 uppercase">Built For The Drop</div>
+        </div>
+      </div>
+
+      <!-- Center Copyright -->
+      <div class="text-center">© 2026 Battleground Esports • Tournament Organizers</div>
+
+      <!-- Right Socials + Back to Top -->
+      <div class="flex flex-wrap items-center justify-center gap-4 text-zinc-400">
+        <!-- Instagram (@bge.tournaments) -->
+        <a href="https://instagram.com/bge.tournaments" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+          class="hover:text-amberGlow transition-colors">
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 2A3.75 3.75 0 004 7.75v8.5A3.75 3.75 0 007.75 20h8.5A3.75 3.75 0 0020 16.25v-8.5A3.75 3.75 0 0016.25 4h-8.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6zm5.25-3.25a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5z" />
+          </svg>
+        </a>
+        <!-- X / Twitter -->
+        <a href="#footer" aria-label="X / Twitter" class="hover:text-amberGlow transition-colors">
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+        </a>
+        <!-- Discord -->
+        <a href="#footer" aria-label="Discord" class="hover:text-amberGlow transition-colors">
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.028z" />
+          </svg>
+        </a>
+        <a href="#player-rules" class="text-zinc-500 hover:text-zinc-200 transition-colors">Privacy Policy</a>
+        <a href="#top" class="font-semibold text-zinc-200 hover:text-amberGlow transition-colors">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast"
+    class="pointer-events-none fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 translate-y-4 rounded-xl border border-amber-500/50 bg-[#14171f]/95 px-4 py-2.5 text-xs font-semibold text-white opacity-0 shadow-2xl backdrop-blur-md transition-all duration-300">
+    Coming soon! Follow <span class="text-amberGlow">@bge.tournaments</span> for updates.
+  </div>
+
+  <!-- Minimal Interactive JS -->
+  <script>
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isHidden);
+      openIcon.classList.toggle('hidden', isHidden);
+      closeIcon.classList.toggle('hidden', !isHidden);
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+      document.getElementById('menuIconOpen').classList.remove('hidden');
+      document.getElementById('menuIconClose').classList.add('hidden');
+    }
+
+    function activateStep(stepNum) {
+      document.querySelectorAll('.step-card').forEach((card) => {
+        card.classList.toggle('is-active', Number(card.dataset.step) === stepNum);
+      });
+    }
+
+    let toastTimer;
+    function triggerDownload(platform) {
+      const toast = document.getElementById('toast');
+      if (platform === 'android') {
+        toast.innerHTML = 'Android APK link coming soon! Follow <span class="text-amberGlow">@bge.tournaments</span> for launch drops.';
+      } else {
+        toast.innerHTML = 'Desktop Client is coming soon. Stay tuned on <span class="text-amberGlow">@bge.tournaments</span>!';
+      }
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3200);
+    }
+
+    // Simple EN <-> HI Switcher
+    const translations = {
+      en: {
+        nav_join: 'How to Join',
+        nav_rules: 'Player Rules',
+        nav_tournaments: 'Tournaments',
+        nav_fairplay: 'Fair Play',
+        nav_about: 'About',
+        btn_download_nav: 'Download App',
+        btn_download_nav_mobile: 'Download',
+        hero_pill: 'Your Next Match Starts Here',
+        hero_h1_top: 'Download.',
+        hero_h1_bot: 'Profile. Play.',
+        hero_sub: 'Get the app, create your player profile, then browse and join tournaments instantly.',
+        steps_eyebrow: 'Play Fair',
+        steps_heading: 'Good Matches Start With Respect.',
+        steps_sub: 'Joining is simple. Find a tournament in the Battleground Esports app and follow these steps.',
+        s1_t: 'Download the App',
+        s1_d: 'Get Battleground Esports on your device using the download links above.',
+        s2_t: 'Create Your Profile',
+        s2_d: 'Sign up and complete your player profile before joining an event.',
+        s3_t: 'Choose a Tournament',
+        s3_d: 'Browse available tournaments and pick one that suits your game and team.',
+        s4_t: 'Check Rules & Join',
+        s4_d: 'Review the event rules and entry costs in the app, then confirm to join.'
+      },
+      hi: {
+        nav_join: 'कैसे जुड़ें',
+        nav_rules: 'प्लेयर रूल्स',
+        nav_tournaments: 'टूर्नामेंट्स',
+        nav_fairplay: 'फेयर प्ले',
+        nav_about: 'अबाउट',
+        btn_download_nav: 'ऐप डाउनलोड करें',
+        btn_download_nav_mobile: 'डाउनलोड',
+        hero_pill: 'आपका अगला मैच यहाँ से शुरू होता है',
+        hero_h1_top: 'डाउनलोड।',
+        hero_h1_bot: 'प्रोफाइल। प्ले।',
+        hero_sub: 'ऐप डाउनलोड करें, अपनी प्लेयर प्रोफाइल बनाएं और तुरंत BGMI स्क्वाड टूर्नामेंट्स जॉइन करें।',
+        steps_eyebrow: 'फेयर प्ले',
+        steps_heading: 'अच्छे मैच सम्मान से शुरू होते हैं।',
+        steps_sub: 'जुड़ना बहुत आसान है। Battleground Esports ऐप में टूर्नामेंट चुनें और ये स्टेप्स फॉलो करें।',
+        s1_t: 'ऐप डाउनलोड करें',
+        s1_d: 'ऊपर दिए गए लिंक से अपने डिवाइस पर Battleground Esports इंस्टॉल करें।',
+        s2_t: 'प्रोफाइल बनाएं',
+        s2_d: 'साइन अप करें और मैच से पहले अपनी स्क्वाड व प्लेयर प्रोफाइल पूरी करें।',
+        s3_t: 'टूर्नामेंट चुनें',
+        s3_d: 'उपलब्ध टूर्नामेंट्स देखें और अपनी टीम के लिए सही मैच चुनें।',
+        s4_t: 'रूल्स देखें व जॉइन करें',
+        s4_d: 'ऐप में एंट्री फीस व नियम जांचें और अपनी स्लॉट कन्फर्म करें।'
+      }
+    };
+
+    let currentLang = 'en';
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      document.documentElement.lang = currentLang;
+      document.getElementById('langLabel').textContent = currentLang.toUpperCase();
+      document.getElementById('langLabelMobile').textContent = currentLang === 'en' ? 'EN → HI' : 'HI → EN';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+    }
+
+    if (window.lucide) {
+      window.lucide.createIcons({
+        attrs: {
+          'stroke-width': 1.8
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>
