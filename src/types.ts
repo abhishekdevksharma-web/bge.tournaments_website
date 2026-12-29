@@ -23,6 +23,7 @@ export type TournamentListResponse = {
 export type WebsiteRegistrationInput = {
   tournamentId: string;
   fullName: string;
+  phone: string;
   email: string;
   termsAccepted: true;
 };
@@ -30,6 +31,7 @@ export type WebsiteRegistrationInput = {
 export type WebsiteRegistrationResponse = {
   id: string;
   fullName: string;
+  phone: string;
   email: string;
   tournament: string;
   submittedAt: string;

@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import {
-  Apple,
   ArrowDownToLine,
   CheckCircle2,
-  Clock3,
   Download,
+  ExternalLink,
   Languages,
   Menu,
   Trophy,
@@ -18,6 +17,7 @@ import type { Locale, Tournament } from './types';
 
 const APK_URL =
   'https://github.com/abhishekdevksharma-web/bge-arena-apk/releases/download/v1.0/BGE-Arena-v1.0.apk';
+const WEB_APP_URL = 'https://app.bgetournament.online';
 
 const steps = [
   { icon: '01', title: 'stepOneTitle', body: 'stepOneText' },
@@ -88,6 +88,15 @@ function App() {
               <span className="sm:hidden">{text.mobileDownload}</span>
               <span className="hidden sm:inline">{text.download}</span>
               <ArrowDownToLine size={15} aria-hidden="true" />
+            </a>
+            <a
+              className="web-app-link inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-[11px] font-bold text-slate-100 sm:gap-2 sm:px-4 sm:text-[13px]"
+              href={WEB_APP_URL}
+              rel="noreferrer"
+              target="_blank"
+            >
+              {text.webApp}
+              <ExternalLink size={14} aria-hidden="true" />
             </a>
             <button
               aria-label="Switch language"
@@ -170,24 +179,24 @@ function App() {
                   </span>
                   <ArrowDownToLine className="shrink-0" size={17} aria-hidden="true" />
                 </a>
-                <button
-                  className="flex min-h-[72px] items-center justify-between gap-3 rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3 text-left text-slate-300"
-                  disabled
-                  title={text.comingSoon}
-                  type="button"
+                <a
+                  className="web-app-link flex min-h-[72px] items-center justify-between gap-3 rounded-xl px-4 py-3 text-left text-slate-100"
+                  href={WEB_APP_URL}
+                  rel="noreferrer"
+                  target="_blank"
                 >
                   <span className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-white">
-                      <Apple size={18} fill="currentColor" aria-hidden="true" />
+                    <span className="web-app-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white">
+                      <ExternalLink size={18} aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[9px] font-medium uppercase tracking-[0.12em] text-slate-400">{text.ios}</span>
-                      <span className="block text-sm font-bold text-white">{text.iosName}</span>
-                      <span className="block text-[10px] text-slate-500">{text.comingSoon}</span>
+                      <span className="block text-[9px] font-medium uppercase tracking-[0.12em] text-slate-400">{text.webAppEyebrow}</span>
+                      <span className="block text-sm font-bold text-white">{text.webApp}</span>
+                      <span className="block text-[10px] text-slate-400">{text.webAppUrl}</span>
                     </span>
                   </span>
-                  <Clock3 className="shrink-0 text-slate-400" size={17} aria-hidden="true" />
-                </button>
+                  <ExternalLink className="shrink-0 text-slate-300" size={17} aria-hidden="true" />
+                </a>
               </div>
             </div>
 

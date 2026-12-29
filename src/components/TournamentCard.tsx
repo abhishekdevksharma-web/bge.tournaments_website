@@ -12,6 +12,7 @@ import {
   Check,
   Clock3,
   Download,
+  ExternalLink,
   LoaderCircle,
   Trophy,
   Ticket,
@@ -24,6 +25,7 @@ import { copy } from '../copy';
 
 const APK_URL =
   'https://github.com/abhishekdevksharma-web/bge-arena-apk/releases/download/v1.0/BGE-Arena-v1.0.apk';
+const WEB_APP_URL = 'https://app.bgetournament.online';
 
 const UI_LABELS = {
   en: {
@@ -121,6 +123,7 @@ export function TournamentCard({ tournament, locale, nowMs }: TournamentCardProp
 
   const [view, setView] = useState<'details' | 'form' | 'success'>('details');
   const [fullName, setFullName] = useState('');
+  const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -168,10 +171,15 @@ export function TournamentCard({ tournament, locale, nowMs }: TournamentCardProp
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmedName = fullName.trim();
+    const normalizedPhone = phone.trim().replace(/[\s()-]/g, '');
     const trimmedEmail = email.trim();
 
     if (trimmedName.length < 2) {
       setError(ui.nameError);
+      return;
+    }
+    if (!/^\+?[1-9]\d{7,14}$/.test(normalizedPhone)) {
+      setError(text.phoneError);
       return;
     }
     if (!termsAccepted) return;
@@ -183,10 +191,12 @@ export function TournamentCard({ tournament, locale, nowMs }: TournamentCardProp
       await registerForTournament({
         tournamentId: tournament.id,
         fullName: trimmedName,
+        phone: normalizedPhone,
         email: trimmedEmail,
         termsAccepted,
       });
       setFullName('');
+      setPhone('');
       setEmail('');
       setTermsAccepted(false);
       setView('success');
@@ -388,6 +398,28 @@ export function TournamentCard({ tournament, locale, nowMs }: TournamentCardProp
 
           <label
             className="mb-4 block text-xs font-medium text-slate-300"
+            htmlFor={`phone-${tournament.id}`}
+          >
+            {text.phoneNumber}
+            <input
+              autoComplete="tel"
+              className="form-input mt-1.5"
+              id={`phone-${tournament.id}`}
+              inputMode="tel"
+              maxLength={25}
+              onChange={(event) => {
+                setPhone(event.target.value);
+                if (error) setError('');
+              }}
+              placeholder={text.phonePlaceholder}
+              required
+              type="tel"
+              value={phone}
+            />
+          </label>
+
+          <label
+            className="mb-4 block text-xs font-medium text-slate-300"
             htmlFor={`email-${tournament.id}`}
           >
             {text.emailAddress}
@@ -470,6 +502,15 @@ export function TournamentCard({ tournament, locale, nowMs }: TournamentCardProp
           >
             <Download size={16} aria-hidden="true" />
             {text.downloadApk}
+          </a>
+          <a
+            className="web-app-link mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-bold text-slate-100"
+            href={WEB_APP_URL}
+            rel="noreferrer"
+            target="_blank"
+          >
+            <ExternalLink size={16} aria-hidden="true" />
+            {text.openWebApp}
           </a>
           <button
             className="mt-4 inline-flex min-h-9 items-center gap-1.5 text-sm text-slate-400 underline underline-offset-4 transition hover:text-white"
