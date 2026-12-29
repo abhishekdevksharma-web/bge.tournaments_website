@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  background: #090b0e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  overflow-x: hidden;
+  background: #090b0e;
+}
+
+html {
+  scroll-padding-block-start: 72px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 3px;
+}
+
+.arena-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 3.2%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 3.2%) 1px, transparent 1px);
+  background-size: 54px 54px;
+}
+
+.hero-shade {
+  background:
+    radial-gradient(ellipse 60% 54% at 78% 58%, rgb(18 166 107 / 8%), transparent 75%),
+    linear-gradient(to bottom, transparent 65%, #090b0e 100%);
+}
+
+.headline-white {
+  color: #f8fafc;
+  text-shadow: 0 8px 28px rgb(0 0 0 / 35%);
+}
+
+.headline-orange {
+  background: linear-gradient(180deg, #ffbb37 0%, #ff8a00 58%, #f05b00 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 22px rgb(255 126 0 / 17%));
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.status-open {
+  border: 1px solid rgb(52 211 153 / 40%);
+  background: rgb(16 185 129 / 17%);
+  color: #6ee7b7;
+}
+
+.status-live {
+  border: 1px solid rgb(248 113 113 / 40%);
+  background: rgb(239 68 68 / 15%);
+  color: #fca5a5;
+}
+
+.tournament-panel {
+  background:
+    radial-gradient(ellipse 70% 55% at 100% 0%, rgb(46 72 105 / 12%), transparent 80%),
+    linear-gradient(145deg, rgb(21 26 36 / 98%), rgb(15 19 27 / 98%));
+}
+
+.carousel-track {
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  touch-action: pan-x pan-y;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-slide {
+  flex-basis: calc(100% - 10px);
+}
+
+.form-input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid rgb(148 163 184 / 20%);
+  border-radius: 8px;
+  background: rgb(51 65 85 / 50%);
+  padding: 10px 12px;
+  color: white;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.form-input::placeholder {
+  color: #8490a0;
+}
+
+.form-input:focus {
+  border-color: rgb(52 211 153 / 60%);
+  box-shadow: 0 0 0 3px rgb(52 211 153 / 10%);
+}
+
+.step-card {
+  background:
+    radial-gradient(circle at 5% 0%, rgb(16 185 129 / 8%), transparent 52%),
+    linear-gradient(150deg, rgb(22 27 37 / 90%), rgb(14 18 25 / 95%));
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.step-card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(52 211 153 / 32%);
+}
+
+@media (max-width: 1023px) {
+  .carousel-track {
+    gap: 10px;
+    padding-inline: 8%;
+    scroll-padding-inline: 8%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .carousel-slide {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
