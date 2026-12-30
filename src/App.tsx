@@ -164,7 +164,7 @@ function App() {
               <div className="mx-auto mt-7 grid max-w-[500px] grid-cols-1 gap-3 sm:grid-cols-2 lg:mx-0">
                 <a
                   className="flex min-h-[72px] items-center justify-between gap-3 rounded-xl border border-emerald-500/50 bg-emerald-700 px-4 py-3 text-left transition hover:bg-emerald-600"
-                  download="BGE-Arena-v1.0.apk"
+                  download="BGE-Arena-v1.2.1.apk"
                   href={APK_URL}
                 >
                   <span className="flex min-w-0 items-center gap-3">

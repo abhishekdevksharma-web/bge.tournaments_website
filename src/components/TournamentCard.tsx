@@ -24,7 +24,7 @@ import type { Locale, Tournament } from '../types';
 import { copy } from '../copy';
 
 const APK_URL =
-  'https://github.com/abhishekdevksharma-web/bge-arena-apk/releases/download/v1.0/BGE-Arena-v1.0.apk';
+  'https://github.com/abhishekdevksharma-web/bge-arena-apk/releases/download/v1.0/BGE-Arena-v1.2.1.apk';
 const WEB_APP_URL = 'https://app.bgetournament.online';
 
 const UI_LABELS = {
@@ -511,7 +511,7 @@ export function TournamentCard({ tournament, locale, nowMs }: TournamentCardProp
           </a>
           <a
             className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-bold text-slate-300 transition hover:bg-white/[0.08]"
-            download="BGE-Arena-v1.0.apk"
+            download="BGE-Arena-2.1.apk"
             href={APK_URL}
           >
             <Download size={16} aria-hidden="true" />
