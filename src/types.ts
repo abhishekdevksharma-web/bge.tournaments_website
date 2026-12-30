@@ -28,11 +28,14 @@ export type WebsiteRegistrationInput = {
   termsAccepted: true;
 };
 
-export type WebsiteRegistrationResponse = {
-  id: string;
-  fullName: string;
-  phone: string;
-  email: string;
-  tournament: string;
-  submittedAt: string;
-};
+export type WebsiteRegistrationResponse =
+  | {
+      status: 'SAVED';
+      id: string;
+      fullName: string;
+      phone: string;
+      email: string;
+      tournament: string;
+      submittedAt: string;
+    }
+  | { status: 'ACCOUNT_EXISTS' };

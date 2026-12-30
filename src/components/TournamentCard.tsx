@@ -123,7 +123,7 @@ export function TournamentCard({ tournament, locale, nowMs }: TournamentCardProp
 
   const [view, setView] = useState<'details' | 'form' | 'success'>('details');
   const [fullName, setFullName] = useState('');
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState('+91');
   const [email, setEmail] = useState('');
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -171,14 +171,15 @@ export function TournamentCard({ tournament, locale, nowMs }: TournamentCardProp
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmedName = fullName.trim();
-    const normalizedPhone = phone.trim().replace(/[\s()-]/g, '');
+    const rawPhone = phone.trim().replace(/[\s()-]/g, '');
+    const normalizedPhone = rawPhone.startsWith('+') ? rawPhone : `+91${rawPhone}`;
     const trimmedEmail = email.trim();
 
     if (trimmedName.length < 2) {
       setError(ui.nameError);
       return;
     }
-    if (!/^\+?[1-9]\d{7,14}$/.test(normalizedPhone)) {
+    if (!/^\+[1-9]\d{7,14}$/.test(normalizedPhone)) {
       setError(text.phoneError);
       return;
     }
@@ -188,15 +189,19 @@ export function TournamentCard({ tournament, locale, nowMs }: TournamentCardProp
     setIsSubmitting(true);
 
     try {
-      await registerForTournament({
+      const result = await registerForTournament({
         tournamentId: tournament.id,
         fullName: trimmedName,
         phone: normalizedPhone,
         email: trimmedEmail,
         termsAccepted,
       });
+      if (result.status === 'ACCOUNT_EXISTS') {
+        window.location.assign(`${WEB_APP_URL}/login`);
+        return;
+      }
       setFullName('');
-      setPhone('');
+      setPhone('+91');
       setEmail('');
       setTermsAccepted(false);
       setView('success');
@@ -497,20 +502,20 @@ export function TournamentCard({ tournament, locale, nowMs }: TournamentCardProp
           </div>
           <a
             className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-emerald-600 to-green-500 px-4 py-3 text-sm font-bold text-white transition hover:brightness-110"
-            download="BGE-Arena-v1.0.apk"
-            href={APK_URL}
-          >
-            <Download size={16} aria-hidden="true" />
-            {text.downloadApk}
-          </a>
-          <a
-            className="web-app-link mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-bold text-slate-100"
-            href={WEB_APP_URL}
+            href={`${WEB_APP_URL}/login`}
             rel="noreferrer"
             target="_blank"
           >
             <ExternalLink size={16} aria-hidden="true" />
             {text.openWebApp}
+          </a>
+          <a
+            className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-bold text-slate-300 transition hover:bg-white/[0.08]"
+            download="BGE-Arena-v1.0.apk"
+            href={APK_URL}
+          >
+            <Download size={16} aria-hidden="true" />
+            {text.downloadApk}
           </a>
           <button
             className="mt-4 inline-flex min-h-9 items-center gap-1.5 text-sm text-slate-400 underline underline-offset-4 transition hover:text-white"
