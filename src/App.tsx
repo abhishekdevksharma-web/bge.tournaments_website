@@ -16,7 +16,7 @@ import { copy } from './copy';
 import type { Locale, Tournament } from './types';
 
 const APK_URL =
-  'https://github.com/abhishekdevksharma-web/bge-arena-apk/releases/download/v1.0/BGE-Arena-v1.0.apk';
+  'https://github.com/abhishekdevksharma-web/bge-arena-apk/releases/download/v1.0/BGE-Arena-v1.2.1.apk';
 const WEB_APP_URL = 'https://app.bgetournament.online';
 
 const steps = [
@@ -82,7 +82,7 @@ function App() {
           <div className="flex items-center gap-2 sm:gap-3">
             <a
               className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-emerald-600 px-3 text-[11px] font-bold text-white transition hover:bg-emerald-500 sm:gap-2 sm:px-5 sm:text-[13px]"
-              download="BGE-Arena-v1.0.apk"
+              download="BGE-Arena-v1.2.1apk"
               href={APK_URL}
             >
               <span className="sm:hidden">{text.mobileDownload}</span>
